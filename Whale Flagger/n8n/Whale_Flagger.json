@@ -1,0 +1,1581 @@
+
+{
+  "name": "Whale Flagger (Polished)",
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://googleads.googleapis.com/v21/customers/{{ $json.customerId }}/googleAds:searchStream",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleAdsOAuth2Api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "developer-token",
+              "value": "FAKE_DEVELOPER_TOKEN_ABC123"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "login-customer-id",
+              "value": "1234567890"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"query\": \"SELECT customer.id, campaign.id, campaign.name, campaign.status, metrics.impressions, metrics.clicks, metrics.conversions, metrics.all_conversions, metrics.cost_micros FROM campaign WHERE segments.date BETWEEN '{{ $('Time Variables').item.json['last 7 days'] }}' AND '{{ $json.yesterday }}' AND customer.id = {{ $json.customerId }} AND campaign.id = {{ $json.campaignId }}\"\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        400,
+        1296
+      ],
+      "id": "FAKE_WORKFLOW_ID_ABC123",
+      "name": "Last 7 Days",
+      "credentials": {
+        "googleAdsOAuth2Api": {
+          "id": "FAKE_ADS_CRED_ID",
+          "name": "FAKE Google Ads account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": "FAKE_DOC_ID_ABC123",
+        "sheetName": {
+          "__rl": true,
+          "value": 1234567890,
+          "mode": "list",
+          "cachedResultName": "Google Report",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/FAKE_SHEET_ID_ABC1233456"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "customerId",
+              "displayName": "customerId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "campaignId",
+              "displayName": "campaignId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "campaignName",
+              "displayName": "campaignName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "period",
+              "displayName": "period",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "impressions",
+              "displayName": "impressions",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "clicks",
+              "displayName": "clicks",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "conversions",
+              "displayName": "conversions",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "costMicros",
+              "displayName": "costMicros",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "cost",
+              "displayName": "cost",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "costPerConversion",
+              "displayName": "costPerConversion",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2192,
+        1200
+      ],
+      "id": "00000000-0000-0000-0000-000000000000",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "FAKE_SHEETS_CRED_ID",
+          "name": "FAKE Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "clear",
+        "documentId": "FAKE_DOC_ID_ABC123",
+        "sheetName": {
+          "__rl": true,
+          "value": 1234567890,
+          "mode": "list",
+          "cachedResultName": "Google Report",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/FAKE_SHEET_ID_ABC1233456"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1968,
+        1200
+      ],
+      "id": "00000000-0000-0000-0000-000000000000",
+      "name": "Clear sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "FAKE_SHEETS_CRED_ID",
+          "name": "FAKE Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -1168,
+        1216
+      ],
+      "id": "00000000-0000-0000-0000-000000000000",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": "FAKE_DOC_ID_ABC123",
+        "sheetName": {
+          "__rl": true,
+          "value": 170560646,
+          "mode": "list",
+          "cachedResultName": "PAUSED",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/FAKE_SHEET_ID_ABC1233456"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "accountId",
+              "displayName": "accountId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "customerId",
+              "displayName": "customerId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "campaignId",
+              "displayName": "campaignId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "campaignName",
+              "displayName": "campaignName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1744,
+        600
+      ],
+      "id": "00000000-0000-0000-0000-000000000000",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "FAKE_SHEETS_CRED_ID",
+          "name": "FAKE Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://googleads.googleapis.com/v21/customers/{{ $json.customerId }}/googleAds:searchStream",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleAdsOAuth2Api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "developer-token",
+              "value": "FAKE_DEVELOPER_TOKEN_ABC123"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "login-customer-id",
+              "value": "1234567890"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"query\":\"SELECT change_event.campaign, change_event.change_date_time, change_event.changed_fields, change_event.new_resource, change_event.old_resource FROM change_event WHERE change_event.change_resource_type = 'CAMPAIGN' AND change_event.campaign = 'customers/{{ $json.customerId }}/campaigns/{{ $json.campaignId }}' AND change_event.change_date_time BETWEEN '{{ $now.minus({ days: 29 }).toUTC().toFormat('yyyy-LL-dd') }} 00:00:00' AND '{{ $now.toUTC().toFormat('yyyy-LL-dd') }} 23:59:59' ORDER BY change_event.change_date_time DESC LIMIT 50\"}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        848,
+        624
+      ],
+      "id": "00000000-0000-0000-0000-000000000000",
+      "name": "Paused Date",
+      "credentials": {
+        "googleAdsOAuth2Api": {
+          "id": "FAKE_ADS_CRED_ID",
+          "name": "FAKE Google Ads account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Reads searchStream envelopes and returns the most recent PAUSED status change\n// within the last 30 days. Otherwise returns null + reason.\nconst items = $input.all();\nconst out = [];\n\nfor (const it of items) {\n  const envelopes = Array.isArray(it.json) ? it.json : [it.json];\n  const rows = [];\n  for (const env of envelopes) {\n    if (Array.isArray(env.results)) rows.push(...env.results);\n  }\n\n  // Find the most recent event where status became PAUSED\n  const pausedRow = rows.find(r => {\n    const ce = r.change_event || r.changeEvent;\n    if (!ce) return false;\n\n    const fields = ce.changed_fields || ce.changedFields || '';\n    const mentionsStatus = typeof fields === 'string' && fields.includes('status');\n\n    const oldStatus =\n      ce.old_resource?.campaign?.status ||\n      ce.oldResource?.campaign?.status ||\n      null;\n\n    const newStatus =\n      ce.new_resource?.campaign?.status ||\n      ce.newResource?.campaign?.status ||\n      null;\n\n    return mentionsStatus && oldStatus === 'ENABLED' && newStatus === 'PAUSED';\n  });\n\n  out.push({\n    json: {\n      customerId: it.json.customerId,\n      campaignId: it.json.campaignId,\n      lastPausedDate: pausedRow\n        ? (pausedRow.change_event?.change_date_time ||\n           pausedRow.changeEvent?.changeDateTime ||\n           null)\n        : null,\n      status: pausedRow ? 'paused_within_30d' : 'paused_over_30d_or_unknown'\n    }\n  });\n}\n\nreturn out;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1072,
+        624
+      ],
+      "id": "00000000-0000-0000-0000-000000000000",
+      "name": "Paused Date Flattener"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://googleads.googleapis.com/v21/customers/{{ $json.customerId }}/googleAds:searchStream",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleAdsOAuth2Api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "developer-token",
+              "value": "FAKE_DEVELOPER_TOKEN_ABC123"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "login-customer-id",
+              "value": "1234567890"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"query\":\"SELECT change_event.campaign, change_event.change_date_time, change_event.user_email, change_event.client_type, change_event.changed_fields, change_event.old_resource, change_event.new_resource FROM change_event WHERE change_event.change_resource_type = 'CAMPAIGN' AND change_event.campaign = 'customers/{{ $json.customerId }}/campaigns/{{ $json.campaignId }}' AND change_event.change_date_time BETWEEN '{{ $now.minus({ days: 29 }).toUTC().toFormat('yyyy-LL-dd') }} 00:00:00' AND '{{ $now.toUTC().toFormat('yyyy-LL-dd') }} 23:59:59' ORDER BY change_event.change_date_time DESC LIMIT 50\"}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        848,
+        432
+      ],
+      "id": "00000000-0000-0000-0000-000000000000",
+      "name": "Paused Email",
+      "credentials": {
+        "googleAdsOAuth2Api": {
+          "id": "FAKE_ADS_CRED_ID",
+          "name": "FAKE Google Ads account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "clear",
+        "documentId": "FAKE_DOC_ID_ABC123",
+        "sheetName": {
+          "__rl": true,
+          "value": 170560646,
+          "mode": "list",
+          "cachedResultName": "PAUSED",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/FAKE_SHEET_ID_ABC1233456"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1520,
+        600
+      ],
+      "id": "00000000-0000-0000-0000-000000000000",
+      "name": "Clear Paused sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "FAKE_SHEETS_CRED_ID",
+          "name": "FAKE Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse searchStream envelopes and extract the latest ENABLED -> PAUSED event.\nconst items = $input.all();\nconst out = [];\n\nfor (const it of items) {\n  const envelopes = Array.isArray(it.json) ? it.json : [it.json];\n  const rows = [];\n  for (const env of envelopes) {\n    if (Array.isArray(env.results)) rows.push(...env.results);\n  }\n\n  const pausedRow = rows.find(r => {\n    const ce = r.change_event || r.changeEvent;\n    if (!ce) return false;\n\n    const fields = ce.changed_fields || ce.changedFields || '';\n    const mentionsStatus = typeof fields === 'string' && fields.includes('status');\n\n    const oldStatus = ce.old_resource?.campaign?.status || ce.oldResource?.campaign?.status || null;\n    const newStatus = ce.new_resource?.campaign?.status || ce.newResource?.campaign?.status || null;\n\n    return mentionsStatus && oldStatus === 'ENABLED' && newStatus === 'PAUSED';\n  });\n\n  out.push({\n    json: {\n      customerId: it.json.customerId,\n      campaignId:  it.json.campaignId,\n      lastPausedDate: pausedRow ? (pausedRow.change_event?.change_date_time || pausedRow.changeEvent?.changeDateTime || null) : null,\n      pausedByEmail: pausedRow ? (pausedRow.change_event?.user_email || pausedRow.changeEvent?.userEmail || null) : null,\n      pausedVia: pausedRow ? (pausedRow.change_event?.client_type || pausedRow.changeEvent?.clientType || null) : null,\n      status: pausedRow ? 'paused_within_30d' : 'paused_over_30d_or_unknown'\n    }\n  });\n}\n\nreturn out;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1072,
+        432
+      ],
+      "id": "00000000-0000-0000-0000-000000000000",
+      "name": "Paused Email Flattener"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Flatten 15 day metrics from GAQL searchStream\n// Input: items[].json.results[*].metrics (impressions, clicks, cost_micros, conversions)\n// Also expects: customerId, campaignId, campaignName on the item\n// Output: { customerId, campaignId, campaignName, impr_<Pd>, clicks_<Pd>, conv_<Pd>, spend_<Pd>, cpa_<Pd> }\n\n\nconst items = $input.all();\nconst byKey = new Map();\n\nfor (const it of items) {\n  const ctx = it.json || {};\n  const loginCustomerId = ctx.loginCustomerId || ctx['login-customer-id'] || null;\n  const rows = ctx.results || [];\n\n  for (const r of rows) {\n    const status = r.campaign?.status;\n    if (status !== 'ENABLED') continue;\n\n    const customerId = String(r.customer?.id ?? '');\n    const campaignId = String(r.campaign?.id ?? '');\n    const campaignName = String(r.campaign?.name ?? '');\n    const key = `${customerId}-${campaignId}`;\n\n    const m = r.metrics || {};\n    const impressions = Number(m.impressions ?? 0);\n    const clicks = Number(m.clicks ?? 0);\n    const conversions = Number(m.conversions ?? 0);\n    const costMicros = Number(m.cost_micros ?? m.costMicros ?? 0);\n\n    if (!byKey.has(key)) {\n      byKey.set(key, {\n        accountId: loginCustomerId || customerId,\n        customerId,\n        campaignName,\n        impressions: 0,\n        clicks: 0,\n        conversions: 0,\n        costMicros: 0\n      });\n    }\n    const acc = byKey.get(key);\n    acc.impressions += impressions;\n    acc.clicks += clicks;\n    acc.conversions += conversions;\n    acc.costMicros += costMicros;\n  }\n}\n\n// Flatten 15-day GAQL metrics → totals + CPA\nconst periodDays = 15;\n\n// Emit one row per campaign\nconst out = [];\nfor (const acc of byKey.values()) {\n  const cost = acc.costMicros / 1e6;\n  const cpa  = acc.conversions > 0 ? cost / acc.conversions : 0;\n\n  out.push({\n    json: {\n      accountId: acc.accountId,\n      customerId: acc.customerId,\n      campaignName: acc.campaignName,\n      period: periodDays,\n      impressions: acc.impressions,\n      clicks: acc.clicks,\n      conversions: acc.conversions,\n      cost: Number(cost.toFixed(2)),\n      costPerConversion: Number(cpa.toFixed(2))\n    }\n  });\n}\n\nreturn out;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        624,
+        1488
+      ],
+      "id": "00000000-0000-0000-0000-000000000000",
+      "name": "Flatten 15d Metrics"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Flatten 7 day metrics from GAQL searchStream\n// Input: items[].json.results[*].metrics (impressions, clicks, cost_micros, conversions)\n// Also expects: customerId, campaignId, campaignName on the item\n// Output: { customerId, campaignId, campaignName, impr_<Pd>, clicks_<Pd>, conv_<Pd>, spend_<Pd>, cpa_<Pd> }\n\n\nconst items = $input.all();\nconst byKey = new Map();\n\nfor (const it of items) {\n  const ctx = it.json || {};\n  const loginCustomerId = ctx.loginCustomerId || ctx['login-customer-id'] || null;\n  const rows = ctx.results || [];\n\n  for (const r of rows) {\n    const status = r.campaign?.status;\n    if (status !== 'ENABLED') continue;\n\n    const customerId = String(r.customer?.id ?? '');\n    const campaignId = String(r.campaign?.id ?? '');\n    const campaignName = String(r.campaign?.name ?? '');\n    const key = `${customerId}-${campaignId}`;\n\n    const m = r.metrics || {};\n    const impressions = Number(m.impressions ?? 0);\n    const clicks = Number(m.clicks ?? 0);\n    const conversions = Number(m.conversions ?? 0);\n    const costMicros = Number(m.cost_micros ?? m.costMicros ?? 0);\n\n    if (!byKey.has(key)) {\n      byKey.set(key, {\n        accountId: loginCustomerId || customerId,\n        customerId,\n        campaignName,\n        impressions: 0,\n        clicks: 0,\n        conversions: 0,\n        costMicros: 0\n      });\n    }\n    const acc = byKey.get(key);\n    acc.impressions += impressions;\n    acc.clicks += clicks;\n    acc.conversions += conversions;\n    acc.costMicros += costMicros;\n  }\n}\n\n// Flatten 7-day GAQL metrics → totals + CPA\nconst periodDays = 7;\n\n// Emit one row per campaign\nconst out = [];\nfor (const acc of byKey.values()) {\n  const cost = acc.costMicros / 1e6;\n  const cpa  = acc.conversions > 0 ? cost / acc.conversions : 0;\n\n  out.push({\n    json: {\n      accountId: acc.accountId,\n      customerId: acc.customerId,\n      campaignName: acc.campaignName,\n      period: periodDays,\n      impressions: acc.impressions,\n      clicks: acc.clicks,\n      conversions: acc.conversions,\n      cost: Number(cost.toFixed(2)),\n      costPerConversion: Number(cpa.toFixed(2))\n    }\n  });\n}\n\nreturn out;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        624,
+        1296
+      ],
+      "id": "00000000-0000-0000-0000-000000000000",
+      "name": "Flatten 7d Metrics"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Flatten 4 day metrics from GAQL searchStream\n// Input: items[].json.results[*].metrics (impressions, clicks, cost_micros, conversions)\n// Also expects: customerId, campaignId, campaignName on the item\n// Output: { customerId, campaignId, campaignName, impr_<Pd>, clicks_<Pd>, conv_<Pd>, spend_<Pd>, cpa_<Pd> }\n\n\nconst items = $input.all();\nconst byKey = new Map();\n\nfor (const it of items) {\n  const ctx = it.json || {};\n  const loginCustomerId = ctx.loginCustomerId || ctx['login-customer-id'] || null;\n  const rows = ctx.results || [];\n\n  for (const r of rows) {\n    const status = r.campaign?.status;\n    if (status !== 'ENABLED') continue;\n\n    const customerId = String(r.customer?.id ?? '');\n    const campaignId = String(r.campaign?.id ?? '');\n    const campaignName = String(r.campaign?.name ?? '');\n    const key = `${customerId}-${campaignId}`;\n\n    const m = r.metrics || {};\n    const impressions = Number(m.impressions ?? 0);\n    const clicks = Number(m.clicks ?? 0);\n    const conversions = Number(m.conversions ?? 0);\n    const costMicros = Number(m.cost_micros ?? m.costMicros ?? 0);\n\n    if (!byKey.has(key)) {\n      byKey.set(key, {\n        accountId: loginCustomerId || customerId,\n        customerId,\n        campaignName,\n        impressions: 0,\n        clicks: 0,\n        conversions: 0,\n        costMicros: 0\n      });\n    }\n    const acc = byKey.get(key);\n    acc.impressions += impressions;\n    acc.clicks += clicks;\n    acc.conversions += conversions;\n    acc.costMicros += costMicros;\n  }\n}\n\n// Flatten 4-day GAQL metrics → totals + CPA\nconst periodDays = 4;\n\n// Emit one row per campaign\nconst out = [];\nfor (const acc of byKey.values()) {\n  const cost = acc.costMicros / 1e6;\n  const cpa  = acc.conversions > 0 ? cost / acc.conversions : 0;\n\n  out.push({\n    json: {\n      accountId: acc.accountId,\n      customerId: acc.customerId,\n      campaignName: acc.campaignName,\n      period: periodDays,\n      impressions: acc.impressions,\n      clicks: acc.clicks,\n      conversions: acc.conversions,\n      cost: Number(cost.toFixed(2)),\n      costPerConversion: Number(cpa.toFixed(2))\n    }\n  });\n}\n\nreturn out;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        624,
+        1104
+      ],
+      "id": "00000000-0000-0000-0000-000000000000",
+      "name": "Flatten 4d Metrics"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Flatten 1 day metrics from GAQL searchStream\n// Input: items[].json.results[*].metrics (impressions, clicks, cost_micros, conversions)\n// Also expects: customerId, campaignId, campaignName on the item\n// Output: { customerId, campaignId, campaignName, impr_<Pd>, clicks_<Pd>, conv_<Pd>, spend_<Pd>, cpa_<Pd> }\n\n\nconst items = $input.all();\nconst byKey = new Map();\n\nfor (const it of items) {\n  const ctx = it.json || {};\n  const loginCustomerId = ctx.loginCustomerId || ctx['login-customer-id'] || null;\n  const rows = ctx.results || [];\n\n  for (const r of rows) {\n    const status = r.campaign?.status;\n    if (status !== 'ENABLED') continue;\n\n    const customerId = String(r.customer?.id ?? '');\n    const campaignId = String(r.campaign?.id ?? '');\n    const campaignName = String(r.campaign?.name ?? '');\n    const key = `${customerId}-${campaignId}`;\n\n    const m = r.metrics || {};\n    const impressions = Number(m.impressions ?? 0);\n    const clicks = Number(m.clicks ?? 0);\n    const conversions = Number(m.conversions ?? 0);\n    const costMicros = Number(m.cost_micros ?? m.costMicros ?? 0);\n\n    if (!byKey.has(key)) {\n      byKey.set(key, {\n        accountId: loginCustomerId || customerId,\n        customerId,\n        campaignName,\n        impressions: 0,\n        clicks: 0,\n        conversions: 0,\n        costMicros: 0\n      });\n    }\n    const acc = byKey.get(key);\n    acc.impressions += impressions;\n    acc.clicks += clicks;\n    acc.conversions += conversions;\n    acc.costMicros += costMicros;\n  }\n}\n\n// Flatten 1-day GAQL metrics → totals + CPA\nconst periodDays = 1;\n\n// Emit one row per campaign\nconst out = [];\nfor (const acc of byKey.values()) {\n  const cost = acc.costMicros / 1e6;\n  const cpa  = acc.conversions > 0 ? cost / acc.conversions : 0;\n\n  out.push({\n    json: {\n      accountId: acc.accountId,\n      customerId: acc.customerId,\n      campaignName: acc.campaignName,\n      period: periodDays,\n      impressions: acc.impressions,\n      clicks: acc.clicks,\n      conversions: acc.conversions,\n      cost: Number(cost.toFixed(2)),\n      costPerConversion: Number(cpa.toFixed(2))\n    }\n  });\n}\n\nreturn out;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        624,
+        912
+      ],
+      "id": "00000000-0000-0000-0000-000000000000",
+      "name": "Flatten 1d Metrics"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Flatten GAQL searchStream results, filter to PAUSED only,\n// skip REMOVED campaigns and names containing \"deleted\",\n// and output [customerId, campaignId, campaignName]\n\nconst items = $input.all();\nconst out = [];\n\nfor (const it of items) {\n  const ctx = it.json || {};\n  const rows = ctx.results || [];\n\n  for (const r of rows) {\n    const status = r.campaign?.status || '';\n    if (status !== 'PAUSED') continue;              // ✅ only paused\n    if (status === 'REMOVED') continue;             // ✅ skip removed\n\n    const customerId = String(r.customer?.id || '').replace(/-/g, '');\n    const campaignId = String(r.campaign?.id || '');\n    const campaignName = String(r.campaign?.name || '');\n\n    // ✅ skip campaigns with \"deleted\" in the name\n    if (campaignName.toLowerCase().includes('deleted')) continue;\n\n    out.push({\n      json: {\n        customerId,\n        campaignId,\n        campaignName,\n      },\n    });\n  }\n}\n\nreturn out;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        624,
+        624
+      ],
+      "id": "00000000-0000-0000-0000-000000000000",
+      "name": "Flatten Paused Audit (Date)"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get all input rows\nconst items = $input.all();\n\n// Helper to strip $ and parse cost numbers\nconst parseCost = (val) => {\n  if (val == null) return 0;\n  return Number(String(val).replace(/[^0-9.]/g, \"\")) || 0;\n};\n\nconst results = [];\n\nfor (const row of items) {\n  const data = row.json;\n\n  const period = String(data.period || \"\").trim();\n  const impressions = Number(data.impressions || 0);\n  const conversions = Number(data.conversions || 0);\n  const cost = parseCost(data.cost);\n  const costPerConversion = parseCost(data.costPerConversion);\n\n  const issues = [];\n\n  // === Rules ===\n  // 15 days, spend < 100, conv < 1\n  if (period === \"15 Days\" && cost < 100 && conversions < 1) {\n    issues.push(\"Low spend & 0 conv (15d)\");\n  }\n\n  // Impr ≥ 1000, conv < 5, 15 days, cost ≥ 300\n  if (impressions >= 1000 && conversions < 5 && period === \"15 Days\" && cost >= 300) {\n    issues.push(\"Low conv @ high spend (15d)\");\n  }\n\n  // Impr ≥ 1000, conv < 3, 7 days, cost ≥ 150\n  if (impressions >= 1000 && conversions < 3 && period === \"7 Days\" && cost >= 150) {\n    issues.push(\"Low conv (7d)\");\n  }\n\n  // Impr ≥ 1000, conv < 1, 4 days, cost ≥ 75\n  if (impressions >= 1000 && conversions < 1 && period === \"4 Days\" && cost >= 75) {\n    issues.push(\"No conv (4d)\");\n  }\n\n  // Impr ≥ 1000, conv < 1, 1 day\n  if (impressions >= 1000 && conversions < 1 && period === \"1 Day\") {\n    issues.push(\"No conv (1d)\");\n  }\n\n  // CPA > 50\n  if (conversions > 0 && costPerConversion > 50) {\n    issues.push(\"High CPA\");\n  }\n\n  // Add back row with new column\n  results.push({\n    json: {\n      ...data,\n      issue: issues.join(\"; \") || \"\"  // single text string\n    }\n  });\n}\n\nreturn results;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1744,
+        1200
+      ],
+      "id": "00000000-0000-0000-0000-000000000000",
+      "name": "Finalize Google Report Rows"
+    },
+    {
+      "parameters": {
+        "numberInputs": 4
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1072,
+        1168
+      ],
+      "id": "00000000-0000-0000-0000-000000000000",
+      "name": "Merge (1d→15d)"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "numberInputs": 3,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1296,
+        584
+      ],
+      "id": "00000000-0000-0000-0000-000000000000",
+      "name": "Merge Paused Campaigns"
+    },
+    {
+      "parameters": {
+        "jsCode": "function formatCurrency(val) {\n  if (!val || val === 0) return \"$0.00\";\n  return `$${val.toFixed(2)}`;\n}\n\nconst output = [];\n\nitems.forEach(item => {\n  const c = item.json;\n  const periods = [\n    { key: \"1\", label: \"1 Day\" },\n    { key: \"4\", label: \"4 Days\" },\n    { key: \"7\", label: \"7 Days\" },\n    { key: \"15\", label: \"15 Days\" },\n  ];\n\n  periods.forEach(p => {\n    const impressions = c[`impr_${p.key}`] || 0;\n    const clicks = c[`clicks_${p.key}`] || 0;\n    const conversions = c[`conv_${p.key}`] || 0;\n    const cost = c[`cost_${p.key}`] || 0;\n    const cpa = c[`cpa_${p.key}`] || 0;\n\n    output.push({\n      json: {\n        customerId: c.customerId || \"\",\n        campaignId: c.campaignId || \"\",\n        campaignName: c.campaignName || \"\",\n        period: p.label,\n        impressions,\n        clicks,\n        conversions,\n        cost: formatCurrency(cost),\n        costPerConversion: formatCurrency(cpa)\n      }\n    });\n  });\n});\n\nreturn output;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1520,
+        1200
+      ],
+      "id": "00000000-0000-0000-0000-000000000000",
+      "name": "Build Issues & Flags"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "customerId yes",
+              "value": "={{ $json.accountId }}",
+              "type": "string"
+            },
+            {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "customerId yes",
+              "value": "={{ $json.customerId }}",
+              "type": "string"
+            },
+            {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "campaignName yes",
+              "value": "={{ $json.campaignName }}",
+              "type": "string"
+            },
+            {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "period yes",
+              "value": "={{ $json.period }}",
+              "type": "number"
+            },
+            {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "impressions yes",
+              "value": "={{ $json.impressions }}",
+              "type": "number"
+            },
+            {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "clicks yes",
+              "value": "={{ $json.clicks }}",
+              "type": "number"
+            },
+            {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "conversions yes",
+              "value": "={{ $json.conversions }}",
+              "type": "number"
+            },
+            {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "cost yes",
+              "value": "={{ $json.cost }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        848,
+        912
+      ],
+      "id": "00000000-0000-0000-0000-000000000000",
+      "name": "1d Fields"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "customerId 4",
+              "value": "={{ $json.accountId }}",
+              "type": "string"
+            },
+            {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "customerId 4",
+              "value": "={{ $json.customerId }}",
+              "type": "string"
+            },
+            {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "campaignName 4",
+              "value": "={{ $json.campaignName }}",
+              "type": "string"
+            },
+            {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "period 4",
+              "value": "={{ $json.period }}",
+              "type": "number"
+            },
+            {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "impressions 4",
+              "value": "={{ $json.impressions }}",
+              "type": "number"
+            },
+            {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "clicks 4",
+              "value": "={{ $json.clicks }}",
+              "type": "number"
+            },
+            {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "conversions 4",
+              "value": "={{ $json.conversions }}",
+              "type": "number"
+            },
+            {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "cost 4",
+              "value": "={{ $json.cost }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        848,
+        1104
+      ],
+      "id": "00000000-0000-0000-0000-000000000000",
+      "name": "4d Fields"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "customerId 7",
+              "value": "={{ $json.accountId }}",
+              "type": "string"
+            },
+            {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "customerId 7",
+              "value": "={{ $json.customerId }}",
+              "type": "string"
+            },
+            {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "campaignName 7",
+              "value": "={{ $json.campaignName }}",
+              "type": "string"
+            },
+            {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "period 7",
+              "value": "={{ $json.period }}",
+              "type": "number"
+            },
+            {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "impressions 7",
+              "value": "={{ $json.impressions }}",
+              "type": "number"
+            },
+            {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "clicks 7",
+              "value": "={{ $json.clicks }}",
+              "type": "number"
+            },
+            {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "conversions 7",
+              "value": "={{ $json.conversions }}",
+              "type": "number"
+            },
+            {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "cost 7",
+              "value": "={{ $json.cost }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        848,
+        1296
+      ],
+      "id": "00000000-0000-0000-0000-000000000000",
+      "name": "7d Fields"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "customerId 15",
+              "value": "={{ $json.accountId }}",
+              "type": "string"
+            },
+            {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "customerId 15",
+              "value": "={{ $json.customerId }}",
+              "type": "string"
+            },
+            {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "campaignName 15",
+              "value": "={{ $json.campaignName }}",
+              "type": "string"
+            },
+            {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "period 15",
+              "value": "={{ $json.period }}",
+              "type": "number"
+            },
+            {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "impressions 15",
+              "value": "={{ $json.impressions }}",
+              "type": "number"
+            },
+            {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "clicks 15",
+              "value": "={{ $json.clicks }}",
+              "type": "number"
+            },
+            {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "conversions 15",
+              "value": "={{ $json.conversions }}",
+              "type": "number"
+            },
+            {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "cost 15",
+              "value": "={{ $json.cost }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        848,
+        1488
+      ],
+      "id": "00000000-0000-0000-0000-000000000000",
+      "name": "15d Fields"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://googleads.googleapis.com/v21/customers/{{ $json.customerId }}/googleAds:searchStream",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleAdsOAuth2Api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "developer-token",
+              "value": "FAKE_DEVELOPER_TOKEN_ABC123"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "login-customer-id",
+              "value": "1234567890"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"query\": \"SELECT customer.id, campaign.id, campaign.name, campaign.status, metrics.impressions, metrics.clicks, metrics.conversions, metrics.all_conversions, metrics.cost_micros FROM campaign WHERE segments.date BETWEEN '{{ $json['last 15 days'] }}' AND '{{ $json.yesterday }}' AND customer.id = {{ $json.customerId }} AND campaign.id = {{ $json.campaignId }}\"\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        400,
+        1488
+      ],
+      "id": "00000000-0000-0000-0000-000000000000",
+      "name": "Last 15 Days",
+      "credentials": {
+        "googleAdsOAuth2Api": {
+          "id": "FAKE_ADS_CRED_ID",
+          "name": "FAKE Google Ads account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// n8n Code node (JavaScript)\n\nconst results = $json.results || [];   // array of customerClient objects\n\n// Extract all IDs safely\nconst ids = results\n  .map(r => r.customerClient?.id)\n  .filter(id => !!id);  // removes null/undefined\n\n// Return one item per ID\nreturn ids.map(id => ({ json: { accountId: id } }));\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -496,
+        1312
+      ],
+      "id": "00000000-0000-0000-0000-000000000000",
+      "name": "List Customer IDs"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineAll",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        176,
+        1216
+      ],
+      "id": "00000000-0000-0000-0000-000000000000",
+      "name": "Merge Dates + Campaigns"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://googleads.googleapis.com/v21/customers/{{customerId}}/googleAds:searchStream",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleAdsOAuth2Api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "developer-token",
+              "value": "FAKE_DEVELOPER_TOKEN_ABC123"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "login-customer-id",
+              "value": "1234567890"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"query\": \"SELECT customer.id, customer.descriptive_name, customer_client.id, customer_client.descriptive_name, customer_client.manager, customer_client.status, customer_client.level, customer_client.currency_code, customer_client.time_zone FROM customer_client WHERE customer_client.level > 0 AND customer_client.manager = FALSE AND customer_client.status = ENABLED\"\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -720,
+        1312
+      ],
+      "id": "00000000-0000-0000-0000-000000000000",
+      "name": "All Accounts",
+      "credentials": {
+        "googleAdsOAuth2Api": {
+          "id": "FAKE_ADS_CRED_ID",
+          "name": "FAKE Google Ads account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://googleads.googleapis.com/v21/customers/{{ $json.accountId }}/googleAds:searchStream",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleAdsOAuth2Api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "developer-token",
+              "value": "FAKE_DEVELOPER_TOKEN_ABC123"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "login-customer-id",
+              "value": "1234567890"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"query\": \"SELECT campaign.id, campaign.name FROM campaign WHERE campaign.status IN ('ENABLED','PAUSED')\"\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -272,
+        1312
+      ],
+      "id": "00000000-0000-0000-0000-000000000000",
+      "name": "All Campaigns",
+      "credentials": {
+        "googleAdsOAuth2Api": {
+          "id": "FAKE_ADS_CRED_ID",
+          "name": "FAKE Google Ads account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// === CONFIG ===\nconst MATCH_MODE = \"contains\"; // \"contains\" | \"exact\"\n\n// === helpers ===\nconst norm = (s) => String(s || \"\")\n  .toLowerCase()\n  .trim()\n  .replace(/\\s+/g, \" \");\n\nconst extractIds = (resourceName) => {\n  // expected: customers/{customerId}/campaigns/{campaignId}\n  const m = String(resourceName || \"\").match(/customers\\/(\\d+)\\/campaigns\\/(\\d+)/);\n  return m ? { customerId: m[1], campaignId: m[2] } : { customerId: null, campaignId: null };\n};\n\nconst matches = (name, keySet, keyList) => {\n  const n = norm(name);\n  if (MATCH_MODE === \"exact\") return keySet.has(n);\n  return keyList.some(k => n.includes(k));\n};\n\n// === 1) Get LP KEYS from the Sheets node ===\nconst sheetItems = $items(\"Lp Keys\");\nconst lpKeysRaw = sheetItems\n  .map(it => it.json?.[\"LP KEYS\"])\n  .flat()              // in case something is an array already\n  .filter(v => v !== undefined && v !== null && String(v).trim() !== \"\");\n\nconst lpKeysNorm = lpKeysRaw.map(norm);\nconst lpKeySet = new Set(lpKeysNorm);\n\n// === 2) Flatten campaigns from PMAX Puller ===\nconst pmaxItems = $items(\"All Campaigns\");\nconst campaigns = [];\n\nfor (const it of pmaxItems) {\n  const results = it.json?.results;\n  if (!Array.isArray(results) || results.length === 0) continue;\n\n  for (const r of results) {\n    const c = r?.campaign;\n    if (!c) continue;\n\n    const { customerId, campaignId } = extractIds(c.resourceName);\n    campaigns.push({\n      customerId,\n      campaignId: c.id ?? campaignId,\n      campaignName: c.name ?? \"\",\n      resourceName: c.resourceName ?? null,\n    });\n  }\n}\n\n// === 3) Cross-reference by campaign name against LP KEYS ===\nconst out = [];\nfor (const c of campaigns) {\n  if (!c.campaignName) continue;\n\n  if (matches(c.campaignName, lpKeySet, lpKeysNorm)) {\n    const matchIdx = lpKeysNorm.findIndex(k => norm(c.campaignName).includes(k));\n    out.push({\n      json: {\n        customerId: c.customerId,\n        campaignId: c.campaignId,\n        campaignName: c.campaignName,\n        resourceName: c.resourceName,\n        lpKeyMatched: matchIdx >= 0 ? lpKeysRaw[matchIdx] : null,\n      }\n    });\n  }\n}\n\nreturn out;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -48,
+        1312
+      ],
+      "id": "00000000-0000-0000-0000-000000000000",
+      "name": "All Campaigns of LP Keys"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "Current Date",
+              "value": "={{ new Date().toISOString().split('T')[0] }}",
+              "type": "string"
+            },
+            {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "yesterday",
+              "value": "={{ (() => { const d = new Date(); d.setDate(d.getDate() - 1); return d.toISOString().split('T')[0]; })() }}",
+              "type": "string"
+            },
+            {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "last 4 days",
+              "value": "={{ (() => { const d = new Date(); d.setDate(d.getDate() - 4); return d.toISOString().split('T')[0]; })() }}",
+              "type": "string"
+            },
+            {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "last 15 days",
+              "value": "={{ (() => { const d = new Date(); d.setDate(d.getDate() - 15); return d.toISOString().split('T')[0]; })() }}",
+              "type": "string"
+            },
+            {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "last 7 days",
+              "value": "={{ (() => {    const d = new Date();    d.setDate(d.getDate() - 7);    return d.toISOString().split('T')[0];  })() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -48,
+        1120
+      ],
+      "id": "00000000-0000-0000-0000-000000000000",
+      "name": "Time Variables"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://googleads.googleapis.com/v21/customers/{{ $json.customerId }}/googleAds:searchStream",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleAdsOAuth2Api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "developer-token",
+              "value": "FAKE_DEVELOPER_TOKEN_ABC123"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "login-customer-id",
+              "value": "1234567890"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"query\": \"SELECT customer.id, campaign.id, campaign.name, campaign.status, metrics.impressions, metrics.clicks, metrics.conversions, metrics.all_conversions, metrics.cost_micros FROM campaign WHERE segments.date BETWEEN '{{ $('Time Variables').item.json['last 4 days'] }}' AND '{{ $json.yesterday }}' AND customer.id = {{ $json.customerId }} AND campaign.id = {{ $json.campaignId }}\"\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        400,
+        1104
+      ],
+      "id": "00000000-0000-0000-0000-000000000000",
+      "name": "Last 4 Days",
+      "credentials": {
+        "googleAdsOAuth2Api": {
+          "id": "FAKE_ADS_CRED_ID",
+          "name": "FAKE Google Ads account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://googleads.googleapis.com/v21/customers/{{ $json.customerId }}/googleAds:searchStream",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleAdsOAuth2Api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "developer-token",
+              "value": "FAKE_DEVELOPER_TOKEN_ABC123"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "login-customer-id",
+              "value": "1234567890"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"query\": \"SELECT customer.id, campaign.id, campaign.name, campaign.status, metrics.impressions, metrics.clicks, metrics.conversions, metrics.all_conversions, metrics.cost_micros FROM campaign WHERE segments.date BETWEEN '{{ $json.yesterday }}' AND '{{ $json.yesterday }}' AND customer.id = {{ $json.customerId }} AND campaign.id = {{ $json.campaignId }}\"\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        400,
+        768
+      ],
+      "id": "00000000-0000-0000-0000-000000000000",
+      "name": "Yesterday",
+      "credentials": {
+        "googleAdsOAuth2Api": {
+          "id": "FAKE_ADS_CRED_ID",
+          "name": "FAKE Google Ads account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// periods we care about\nconst PERIODS = [1, 4, 7, 15];\n\n// helper to safely extract a numeric field\nfunction read(obj, base, period) {\n  if (period === 1) return Number(obj[`${base} yes`] ?? 0);\n  return Number(obj[`${base} ${period}`] ?? 0);\n}\n\nconst groups = new Map();\n\nfor (const item of $input.all()) {\n  const j = item.json;\n  // Figure out campaign identity\n  const customerId  = j['customerId yes'] || j['customerId 4'] || j['customerId 7'] || j['customerId 15'] || '';\n  const campaignId  = j['campaignId yes'] || j['campaignId 4'] || j['campaignId 7'] || j['campaignId 15'] || null;\n  const campaignName = j['campaignName yes'] || j['campaignName 4'] || j['campaignName 7'] || j['campaignName 15'] || '';\n\n  const key = `${customerId}::${campaignId || campaignName}`;\n  if (!groups.has(key)) {\n    groups.set(key, {\n      customerId,\n      campaignId,\n      campaignName,\n      periods: {}\n    });\n  }\n  const g = groups.get(key);\n\n  // Decide which period this row belongs to\n  for (const p of PERIODS) {\n    if (j[`period ${p}`] || j[`period yes`]) {\n      const impressions = read(j, 'impressions', p);\n      const clicks      = read(j, 'clicks', p);\n      const conversions = read(j, 'conversions', p);\n      const cost        = read(j, 'cost', p);\n      const cpa         = conversions > 0 ? cost / conversions : 0;\n\n      g.periods[p] = { impressions, clicks, conversions, cost, cpa };\n    }\n  }\n}\n\n// emit one row per campaign, with columns for all 4 periods\nconst out = [];\n\nfor (const g of groups.values()) {\n  const row = {\n    customerId: g.customerId,\n    campaignId: g.campaignId,\n    campaignName: g.campaignName\n  };\n  for (const p of PERIODS) {\n    const v = g.periods[p] || { impressions: 0, clicks: 0, conversions: 0, cost: 0, cpa: 0 };\n    row[`impr_${p}`]   = v.impressions;\n    row[`clicks_${p}`] = v.clicks;\n    row[`conv_${p}`]   = v.conversions;\n    row[`cost_${p}`]   = v.cost;\n    row[`cpa_${p}`]    = v.cpa;\n  }\n  out.push({ json: row });\n}\n\nreturn out;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1296,
+        1200
+      ],
+      "id": "00000000-0000-0000-0000-000000000000",
+      "name": "Combine All Periods"
+    },
+    {
+      "parameters": {
+        "documentId": "FAKE_DOC_ID_ABC123",
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "LP KEY",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/FAKE_SHEET_ID_ABC1233456"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -944,
+        1312
+      ],
+      "id": "00000000-0000-0000-0000-000000000000",
+      "name": "Lp Keys",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "FAKE_SHEETS_CRED_ID",
+          "name": "FAKE Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Last 7 Days": {
+      "main": [
+        [
+          {
+            "node": "Flatten 7d Metrics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clear sheet": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Lp Keys",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Time Variables",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Paused Date": {
+      "main": [
+        [
+          {
+            "node": "Paused Date Flattener",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Paused Date Flattener": {
+      "main": [
+        [
+          {
+            "node": "Merge Paused Campaigns",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Paused Email": {
+      "main": [
+        [
+          {
+            "node": "Paused Email Flattener",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clear Paused sheet": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Paused Email Flattener": {
+      "main": [
+        [
+          {
+            "node": "Merge Paused Campaigns",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Flatten 15d Metrics": {
+      "main": [
+        [
+          {
+            "node": "15d Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Flatten 7d Metrics": {
+      "main": [
+        [
+          {
+            "node": "7d Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Flatten 4d Metrics": {
+      "main": [
+        [
+          {
+            "node": "4d Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Flatten 1d Metrics": {
+      "main": [
+        [
+          {
+            "node": "1d Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Flatten Paused Audit (Date)": {
+      "main": [
+        [
+          {
+            "node": "Paused Date",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Paused Email",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge Paused Campaigns",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Finalize Google Report Rows": {
+      "main": [
+        [
+          {
+            "node": "Clear sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge (1d→15d)": {
+      "main": [
+        [
+          {
+            "node": "Combine All Periods",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Paused Campaigns": {
+      "main": [
+        [
+          {
+            "node": "Clear Paused sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Issues & Flags": {
+      "main": [
+        [
+          {
+            "node": "Finalize Google Report Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1d Fields": {
+      "main": [
+        [
+          {
+            "node": "Merge (1d→15d)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4d Fields": {
+      "main": [
+        [
+          {
+            "node": "Merge (1d→15d)",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "7d Fields": {
+      "main": [
+        [
+          {
+            "node": "Merge (1d→15d)",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "15d Fields": {
+      "main": [
+        [
+          {
+            "node": "Merge (1d→15d)",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Last 15 Days": {
+      "main": [
+        [
+          {
+            "node": "Flatten 15d Metrics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List Customer IDs": {
+      "main": [
+        [
+          {
+            "node": "All Campaigns",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Dates + Campaigns": {
+      "main": [
+        [
+          {
+            "node": "Yesterday",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Last 4 Days",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Last 7 Days",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Last 15 Days",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "All Accounts": {
+      "main": [
+        [
+          {
+            "node": "List Customer IDs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "All Campaigns": {
+      "main": [
+        [
+          {
+            "node": "All Campaigns of LP Keys",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "All Campaigns of LP Keys": {
+      "main": [
+        [
+          {
+            "node": "Merge Dates + Campaigns",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Time Variables": {
+      "main": [
+        [
+          {
+            "node": "Merge Dates + Campaigns",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Last 4 Days": {
+      "main": [
+        [
+          {
+            "node": "Flatten 4d Metrics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Yesterday": {
+      "main": [
+        [
+          {
+            "node": "Flatten 1d Metrics",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Flatten Paused Audit (Date)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Combine All Periods": {
+      "main": [
+        [
+          {
+            "node": "Build Issues & Flags",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lp Keys": {
+      "main": [
+        [
+          {
+            "node": "All Accounts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "FAKE_VERSION_ID_ABC123",
+  "meta": {
+    "instanceId": "FAKE_INSTANCE_ID_ABC123"
+  },
+  "id": "ToxISDJ6RC15yzgn",
+  "tags": []
+}
